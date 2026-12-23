@@ -1032,8 +1032,6 @@ main (int argc, char *argv[])
         exit(0);
 
     /* Check for dependencies here. Better fail early if they are not present. */
-    if(! g_find_program_in_path ("file"))
-        die("file command is missing but required, please install it");
 #ifndef AUXILIARY_FILES_DESTINATION
     if(! g_find_program_in_path ("mksquashfs"))
         die("mksquashfs command is missing but required, please install it");
@@ -1063,8 +1061,6 @@ main (int argc, char *argv[])
             log_warning("appstreamcli command is missing, please install it if you want to use AppStream metadata\n");
     if(! g_find_program_in_path ("gpg2") && ! g_find_program_in_path ("gpg"))
         log_warning("gpg2 or gpg command is missing, please install it if you want to create digital signatures\n");
-    if(! g_find_program_in_path ("sha256sum") && ! g_find_program_in_path ("shasum"))
-        log_warning("sha256sum or shasum command is missing, please install it if you want to create digital signatures\n");
     
     if(!&remaining_args[0])
         die("SOURCE is missing");
