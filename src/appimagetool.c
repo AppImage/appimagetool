@@ -1059,8 +1059,8 @@ main (int argc, char *argv[])
     if(! no_appstream)
         if(! g_find_program_in_path ("appstreamcli"))
             log_warning("appstreamcli command is missing, please install it if you want to use AppStream metadata\n");
-    if(! g_find_program_in_path ("gpg2") && ! g_find_program_in_path ("gpg"))
-        log_warning("gpg2 or gpg command is missing, please install it if you want to create digital signatures\n");
+    if(sign && ! g_find_program_in_path ("gpg2") && ! g_find_program_in_path ("gpg"))
+        log_warning("gpg2 or gpg command is missing, please install it to create digital signatures\n");
     
     if(!&remaining_args[0])
         die("SOURCE is missing");
