@@ -528,7 +528,7 @@ int sfs_mksquashfs(char *source, char *destination, int offset) {
 
         guint sqfs_opts_len = sqfs_opts ? g_strv_length(sqfs_opts) : 0;
 
-        int max_num_args = sqfs_opts_len + 22;
+        int max_num_args = sqfs_opts_len + 24;
         char* args[max_num_args];
 
         int i = 0;
